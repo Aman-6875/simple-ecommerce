@@ -61,6 +61,16 @@ class CartController extends Controller
         return redirect()->back()->with('success', 'Product removed from cart.');
     }
 
+    public function update(Request $request, $id)
+    {
+        if ($id && $request->quantity) {
+            $cart = session()->get('cart');
+            $cart[$id]["quantity"] = $request->quantity;
+            session()->put('cart', $cart);
+            return redirect()->back()->with('success', 'Cart updated successfully');
+        }
+    }
+
     public function checkout(Request $request)
     {
         $cart = session()->get('cart', []);

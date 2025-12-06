@@ -201,7 +201,9 @@ class OrderResource extends Resource
             ->columns([
                 \Filament\Tables\Columns\TextColumn::make('id')->sortable(),
                 \Filament\Tables\Columns\TextColumn::make('customer_name')->searchable(),
-                \Filament\Tables\Columns\TextColumn::make('total')->money('BDT')->prefix('Tk ')->sortable(),
+                \Filament\Tables\Columns\TextColumn::make('total')
+                    ->formatStateUsing(fn(string $state): string => 'Tk ' . number_format($state, 2))
+                    ->sortable(),
                 \Filament\Tables\Columns\SelectColumn::make('status')
                     ->options([
                         'pending' => 'Pending',

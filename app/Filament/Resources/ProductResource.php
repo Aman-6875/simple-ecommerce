@@ -65,6 +65,7 @@ class ProductResource extends Resource
                         \Filament\Forms\Components\FileUpload::make('image_url')
                             ->image()
                             ->directory('products')
+                            ->disk('public')
                             ->preserveFilenames(),
                     ])->columnSpan(1),
             ])->columns(3);
@@ -79,7 +80,7 @@ class ProductResource extends Resource
                     ->searchable()
                     ->sortable(),
                 \Filament\Tables\Columns\TextColumn::make('price')
-                    ->money('USD')
+                    ->formatStateUsing(fn(string $state): string => 'Tk ' . number_format($state, 2))
                     ->sortable(),
                 \Filament\Tables\Columns\ToggleColumn::make('is_active'),
                 \Filament\Tables\Columns\TextColumn::make('created_at')

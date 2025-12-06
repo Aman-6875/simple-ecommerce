@@ -33,6 +33,7 @@ class CategoryResource extends Resource
                 \Filament\Forms\Components\FileUpload::make('image_url')
                     ->image()
                     ->directory('categories')
+                    ->disk('public')
                     ->columnSpanFull(),
                 \Filament\Forms\Components\Toggle::make('is_active')
                     ->default(true)

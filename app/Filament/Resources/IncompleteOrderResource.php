@@ -199,8 +199,7 @@ class IncompleteOrderResource extends Resource
                 Tables\Columns\TextColumn::make('customer_phone')
                     ->searchable(),
                 Tables\Columns\TextColumn::make('total')
-                    ->money('BDT')
-                    ->prefix('Tk '),
+                    ->formatStateUsing(fn(string $state): string => 'Tk ' . number_format($state, 2)),
                 Tables\Columns\TextColumn::make('created_at')
                     ->dateTime()
                     ->sortable()

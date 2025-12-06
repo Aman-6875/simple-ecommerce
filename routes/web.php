@@ -15,6 +15,7 @@ Route::get('/checkout-page', \App\Livewire\CheckoutComponent::class)->name('chec
 Route::post('/checkout/draft', [CartController::class, 'saveDraft'])->name('checkout.draft');
 Route::post('/cart/add/{product}', [CartController::class, 'add'])->name('cart.add');
 Route::post('/cart/remove/{id}', [CartController::class, 'remove'])->name('cart.remove');
+Route::post('/cart/update/{id}', [CartController::class, 'update'])->name('cart.update');
 Route::post('/checkout', [CartController::class, 'checkout'])->name('checkout');
 Route::get('/order/success/{order}', [CartController::class, 'thankYou'])->name('checkout.success');
 Route::get('/order/invoice/{order}', [CartController::class, 'downloadInvoice'])->name('order.invoice');

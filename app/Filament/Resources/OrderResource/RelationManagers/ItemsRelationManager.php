@@ -48,7 +48,7 @@ class ItemsRelationManager extends RelationManager
                     ->searchable(),
                 Tables\Columns\TextColumn::make('quantity'),
                 Tables\Columns\TextColumn::make('unit_price')
-                    ->money('BDT')
+                    ->formatStateUsing(fn(string $state): string => 'Tk ' . number_format($state, 2))
                     ->prefix('Tk '),
                 Tables\Columns\TextColumn::make('total_price')
                     ->label('Total')

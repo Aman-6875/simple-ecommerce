@@ -3,15 +3,15 @@
         <h2 class="text-2xl font-bold text-gray-900 mb-6 text-center">Track Your Order</h2>
 
         <form wire:submit.prevent="trackOrder" class="max-w-xl mx-auto mb-10">
-            <div class="flex gap-4">
-                <div class="flex-1">
+            <div class="flex flex-col sm:flex-row gap-4">
+                <div class="flex-1 w-full">
                     <input type="tel" wire:model="phone" placeholder="Enter your phone number (e.g., 017...)"
                         class="w-full rounded-md border-gray-300 shadow-sm focus:border-emerald-500 focus:ring-emerald-500 py-3 px-4"
                         required>
                     @error('phone') <span class="text-red-500 text-sm mt-1 block">{{ $message }}</span> @enderror
                 </div>
                 <button type="submit"
-                    class="bg-emerald-600 text-white px-6 py-3 rounded-md hover:bg-emerald-700 transition font-medium flex items-center gap-2">
+                    class="w-full sm:w-auto bg-emerald-600 text-white px-6 py-3 rounded-md hover:bg-emerald-700 transition font-medium flex items-center justify-center gap-2">
                     <span wire:loading.remove wire:target="trackOrder">Track Order</span>
                     <span wire:loading wire:target="trackOrder">
                         <i class="fas fa-spinner fa-spin"></i> Searching...
@@ -35,7 +35,7 @@
                                 <div class="flex items-center gap-3">
                                     <span
                                         class="px-3 py-1 rounded-full text-sm font-medium capitalize
-                                                    {{ $order->status === 'completed' ? 'bg-green-100 text-green-800' :
+                                                                {{ $order->status === 'completed' ? 'bg-green-100 text-green-800' :
                             ($order->status === 'cancelled' ? 'bg-red-100 text-red-800' : 'bg-yellow-100 text-yellow-800') }}">
                                         {{ $order->status }}
                                     </span>

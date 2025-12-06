@@ -26,6 +26,7 @@ class BannerResource extends Resource
                 Forms\Components\FileUpload::make('image')
                     ->image()
                     ->directory('slider')
+                    ->disk('public')
                     ->required()
                     ->columnSpanFull(),
                 Forms\Components\TextInput::make('title')

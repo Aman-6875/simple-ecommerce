@@ -29,7 +29,8 @@ class RecentOrders extends BaseWidget
                         'cancelled' => 'danger',
                         default => 'gray',
                     }),
-                Tables\Columns\TextColumn::make('total')->money('BDT')->prefix('Tk '),
+                Tables\Columns\TextColumn::make('total')
+                    ->formatStateUsing(fn(string $state): string => 'Tk ' . number_format($state, 2)),
                 Tables\Columns\TextColumn::make('created_at')->dateTime()->label('Date'),
             ])
             ->actions([

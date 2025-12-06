@@ -15,13 +15,22 @@
                 order: 0;
             }
         }
+
+        @media (max-width: 767px) {
+            .search-btn {
+                display: none !important;
+            }
+
+            /* Ensure input text doesn't overlap where button was if we had padding, 
+               but here we just want more space. */
+        }
     </style>
     <div style="position: relative;">
         <input type="text" wire:model.live.debounce.300ms="query" @focus="open = true" @input="open = true"
             @keydown.enter="window.location.href = '{{ route('home') }}?search=' + $wire.query"
             placeholder="Search for products (e.g. Honey, Ghee)..."
             style="width: 100%; padding: 0.75rem 1rem; border: 1px solid var(--color-border); border-radius: var(--radius-sm); font-family: inherit; outline: none; background: #f9fafb;">
-        <button @click="window.location.href = '{{ route('home') }}?search=' + $wire.query"
+        <button class="search-btn" @click="window.location.href = '{{ route('home') }}?search=' + $wire.query"
             style="position: absolute; right: 0.5rem; top: 50%; transform: translateY(-50%); background: none; border: none; color: var(--color-text-muted); cursor: pointer; padding: 0.5rem;">
             <i class="fas fa-search"></i>
         </button>
